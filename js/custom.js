@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "Copriscarpe e cuffietta monouso che forniamo gratuitamente noi. I bambini, invece, un paio di calzini puliti sopra quelli che indossano, in modo da poter giocare nel sale sul pavimento liberamente, come in spiaggia. La stanza dispone di poltrone ergonomiche con poggiatesta. Consigliamo un abbigliamento comodo.",
     "Le controindicazioni più comuni nei pazienti sani possono essere una leggera secchezza nasale-orofaringea e uno stimolo tussigeno con conseguente espettorazione come effetto benefico della mobilitazione del muco. Per condizioni cliniche particolari sarà in ogni caso somministrato un consenso informato prima del trattamento.",
     "A seconda dell'esclusività e personalizzazione del trattamento, il prezzo a persona per una seduta singola di un ciclo parte da circa 16 euro, con una media di 24. Il genitore che accompagna il bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme.",
-    "Vista la sola recente diffusione di dispositivi medici certificati per haloterapia controllata nel mercato italiano, sebbene sia già possibile detrarne la spesa per il fitto, è ancora in corso la procedura burocratica di approvazione da parte del Ministero della Salute e l'Agenzia delle Entrate per poter far detrarre anche le relative spese per il servizio del trattamento di haloterapia controllata."
+    "No. Le sedute di haloterapia non sono attualmente detraibili come spese sanitarie, secondo la Circolare n. 3/E del 2 marzo 2016 dell'Agenzia delle Entrate, risposta 1.1. Un effettivo noleggio di dispositivo medico è un'operazione distinta e soggetta a specifiche condizioni. Leggi il nostro avviso a tutela dei contribuenti."
   ];
 
   window.showAnswer = function(index) {
@@ -153,17 +153,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var submitBtn = document.getElementById('submit-button');
   var endpoint = form.getAttribute('action');
-  var securityStatus = document.getElementById('contact-security-status');
-
-  function showSecurityStatus(message) {
-    if (securityStatus) securityStatus.textContent = message;
-  }
-
-  function resetContactTurnstile() {
-    if (window.turnstile && typeof window.turnstile.reset === 'function') {
-      try { window.turnstile.reset(); } catch (err) { console.warn('Reset Turnstile:', err); }
-    }
-  }
 
   function safeShowThankYouModal() {
     try {
@@ -182,23 +171,12 @@ document.addEventListener('DOMContentLoaded', function () {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    // Senza un token Turnstile valido dal browser non avviamo l'invio.
-    // Formspree fara' poi la verifica effettiva del token con la chiave segreta.
-    var tokenField = form.querySelector('[name="cf-turnstile-response"]');
-    var turnstileToken = tokenField ? tokenField.value.trim() : '';
-    if (!turnstileToken) {
-      showSecurityStatus('Completa la verifica di sicurezza prima di inviare. Se non compare, prova a ricaricare la pagina.');
-      return;
-    }
-    showSecurityStatus('');
-
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Invio...';
     }
 
     var formData = new FormData(form);
-    formData.set('cf-turnstile-response', turnstileToken);
 
     fetch(endpoint, {
       method: 'POST',
@@ -215,12 +193,9 @@ document.addEventListener('DOMContentLoaded', function () {
       form.reset();
       var chk = document.getElementById('privacyCheck');
       if (chk) chk.checked = false;
-      resetContactTurnstile();
     })
     .catch(function () {
-      // Conserviamo il messaggio, ma azzeriamo il CAPTCHA per il tentativo successivo.
-      resetContactTurnstile();
-      showSecurityStatus('Invio non riuscito. Ripeti la verifica di sicurezza e riprova.');
+      // Mostra un messaggio minimale SOLO se la richiesta fallisce davvero
       alert('Ops, qualcosa è andato storto. Puoi riprovare tra poco oppure chiamarci al 378 418 0878.');
     })
     .finally(function () {

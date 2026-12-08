@@ -239,6 +239,17 @@
   outline: none;
   box-shadow: 0 0 0 0.25rem rgba(61,181,249,.5);
 }
+
+/* Avviso fiscale: banner nel flusso della pagina, indipendente dai cookie */
+.cds-tax-notice{display:flex;align-items:center;gap:14px;max-width:1320px;margin:12px auto 16px;padding:14px 20px;background:#fff8e9;border:1px solid #ead3aa;border-left:4px solid #b7791f;border-radius:8px;color:#553b17;}
+.cds-tax-notice svg{flex:0 0 26px;width:26px;height:26px;color:#92530d;}
+.cds-tax-copy{flex:1;min-width:0;font-size:14px;line-height:1.45;}
+.cds-tax-copy strong{display:block;font-size:16px;color:#553b17;margin-bottom:2px;}
+.cds-tax-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;border-radius:6px;background:#0074b6;color:#fff!important;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;}
+.cds-tax-link:hover{background:#005c91;}
+.cds-tax-link:focus-visible,.cds-tax-faq:focus-visible{outline:3px solid #0080c8;outline-offset:3px;}
+.cds-tax-faq{display:block;color:#006da9;text-align:center;font-size:14px;font-weight:600;text-decoration:underline;margin:-5px 0 15px;}
+@media(max-width:767.98px){.cds-tax-notice{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px 11px;margin:10px 12px 14px;padding:12px;}.cds-tax-notice svg{align-self:start;margin-top:3px;}.cds-tax-link{grid-column:2;justify-self:start;white-space:normal;}.cds-tax-copy strong{font-size:15px;}}
     </style>
   </head>
   <body id="top">
@@ -266,6 +277,16 @@
           </div>
         </div>
       </nav>
+
+      <!-- AVVISO FISCALE: link alla pagina informativa -->
+      <div class="container">
+        <aside class="cds-tax-notice" aria-label="Avviso fiscale ai contribuenti">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.8 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+          <div class="cds-tax-copy"><strong>Detrazione del 19% per haloterapia e grotte di sale?</strong>Attenzione ai presunti noleggi di dispositivi medici. Informati prima di firmare.</div>
+          <a class="cds-tax-link" href="detrazione-haloterapia.html">Leggi l’avviso <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+
 
       <section class="hero" id="hero">
         <div class="container">
@@ -532,7 +553,7 @@
             <div class="col-md-4">
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(0)" data-faq="0">Cos'è l'Haloterapia Controllata?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(1)" data-faq="1">Perché deve essere Controllata?</button>
-              <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(2)" data-faq="2">Perchè micronizzare il sale al momento?</button>
+              <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(2)" data-faq="2">Perchè micronizzate il sale al momento?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(3)" data-faq="3">Siete un centro autorizzato?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(4)" data-faq="4">Quante sedute servono e quanto durano?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(5)" data-faq="5">Per quali patologie può essere utile?</button>
@@ -556,6 +577,7 @@
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(11)" data-faq="11">Ci sono controindicazioni?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(12)" data-faq="12">Quanto costa?</button>
               <button class="faq-btn btn btn-outline-primary w-100 mb-3" onclick="showAnswer(13)" data-faq="13">Il trattamento si può detrarre?</button>
+               <a class="cds-tax-faq" href="detrazione-haloterapia.html">Approfondisci: avviso sulla detrazione</a>
             </div>
 
           </div>
@@ -571,11 +593,6 @@
           <h2 class="text-center mb-lg-3 mb-2">Scrivici</h2>
 
           <form id="contactForm" action="https://formspree.io/f/xpwjbvvg" method="POST">
-            <!-- Campo trappola invisibile: protezione anti-bot standard di Formspree. -->
-            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
-              <label for="contact-verification-field">Non compilare questo campo</label>
-              <input type="text" id="contact-verification-field" name="_gotcha" tabindex="-1" autocomplete="off">
-            </div>
             <div class="row">
 
               <div class="col-lg-6 col-12">
@@ -646,14 +663,6 @@
                     e acconsento al trattamento dei dati per rispondere alla mia richiesta.
                   </label>
                 </div>
-              </div>
-
-              <!-- Verifica anti-bot Cloudflare Turnstile. La chiave qui sotto e' pubblica. -->
-              <div class="col-12 mt-3 d-flex justify-content-center">
-                <div class="cf-turnstile" data-sitekey="0x4AAAAAAFw492vqvnBEL1p5" data-theme="auto"></div>
-              </div>
-              <div class="col-12">
-                <p id="contact-security-status" class="text-center small mb-0 mt-2" role="status" aria-live="polite" style="color:#9a3412;"></p>
               </div>
 
               <div class="col-lg-3 col-md-4 col-6 mx-auto">
@@ -975,8 +984,7 @@ style="text-decoration:underline;">link indicato</a>
       (function($){ if ($ && !$.fn.scrollspy) { $.fn.scrollspy = function(){ return this; }; } })(window.jQuery);
     </script>
 
-    <script src="js/custom.js?v=antibot-20261102-fonti"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="js/custom.js"></script>
 
 <script>
 (function(){
@@ -1179,8 +1187,8 @@ style="text-decoration:underline;">link indicato</a>
         "Perché i costi della pubblicità sono pagati dal paziente (ci aveva mai pensato?). L’Haloterapia Controllata NON è un metodo commerciale di franchising per massimizzare i profitti, ma un trattamento naturale che da oltre trent’anni è riconosciuto nel Mondo come un riferimento per la cura delle malattie respiratorie e cutanee.",
         "Copriscarpe e cuffietta monouso che forniamo gratuitamente noi. I bambini, invece, un paio di calzini puliti sopra quelli che indossano, in modo da poter giocare nel sale sul pavimento liberamente, come in spiaggia. La stanza dispone di poltrone ergonomiche con poggiatesta. Consigliamo un abbigliamento comodo.",
         "Le controindicazioni più comuni nei pazienti sani possono essere una leggera secchezza nasale-orofaringea e uno stimolo tussigeno con conseguente espettorazione come effetto benefico della mobilitazione del muco. Per condizioni cliniche particolari sarà in ogni caso somministrato un consenso informato prima del trattamento.",
-        "A seconda dell'esclusività e personalizzazione del trattamento, il prezzo a persona per una seduta singola di un ciclo parte da circa 19 euro. Chi accompagna il bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme.",
-        "Vista la sola recente diffusione di dispositivi medici certificati per haloterapia controllata nel mercato italiano, sebbene sia già possibile detrarne la spesa per il fitto, è ancora in corso la procedura burocratica di approvazione da parte del Ministero della Salute e l'Agenzia delle Entrate per poter far detrarre anche le relative spese per il servizio del trattamento di haloterapia controllata."
+        "A seconda dell'esclusività e personalizzazione del trattamento, il prezzo a persona per una seduta singola di un ciclo parte da circa 24,9 euro. Chi accompagna il bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme.",
+        "No. Le sedute di haloterapia non sono attualmente detraibili come spese sanitarie, secondo la Circolare n. 3/E del 2 marzo 2016 dell'Agenzia delle Entrate, risposta 1.1. Un effettivo noleggio di dispositivo medico è un'operazione distinta e soggetta a specifiche condizioni. Leggi il nostro avviso a tutela dei contribuenti."
       ];
 
       window.showAnswer = function(index){
