@@ -10,25 +10,13 @@ https://templatemo.com/tm-566-medic-care
   CUSTOM PROPERTIES ( VARIABLES )             
 -----------------------------------------*/
 :root {
-  /* Palette ufficiale Clinica del Salerno: primari, secondari, terziari */
   --white-color:                  #FFFFFF;
-  --primary-color:                #0080C8;
+  --primary-color:                #0080c8;
+  --section-bg-color:             #F9F9F9;
+  --dark-color:                   #000000;
   --title-color:                  #737373;
-  --light-blue-color:             #3DB5F9;
-  --light-gray-color:             #D9D9D9;
-  --deep-blue-color:              #004E7B;
-  --taupe-color:                  #A89C8D;
-  --dark-color:                   #454544;
-  --warm-bg-color:                #E6DED6;
-
-  /* Toni derivati esclusivamente dalla palette; fallback per browser meno recenti.
-     Il blu primario pieno con testo bianco ha un contrasto di circa 4,27:1:
-     per i pulsanti con testo piccolo usiamo una miscela dei due blu ufficiali. */
-  --action-color:                 var(--deep-blue-color);
-  --section-bg-color:             var(--white-color);
-  --p-color:                      var(--title-color);
-  --border-color:                 var(--light-gray-color);
-  --focus-ring:                   rgba(61,181,249,.5);
+  --p-color:                      #717275;
+  --border-color:                 #eaeaea;
 
   --body-font-family:             'Open Sans', sans-serif;
 
@@ -47,16 +35,8 @@ https://templatemo.com/tm-566-medic-care
   --font-weight-bold:             700;
 }
 
-@supports (color: color-mix(in srgb, #FFFFFF, #004E7B)) {
-  :root {
-    --action-color: color-mix(in srgb, var(--primary-color) 80%, var(--deep-blue-color));
-    --section-bg-color: color-mix(in srgb, var(--white-color) 80%, var(--light-gray-color));
-  }
-}
-
 body {
     background: var(--white-color);
-    color: var(--dark-color);
     font-family: var(--body-font-family);    
     position: relative;
     padding-top: 94px;
@@ -64,25 +44,25 @@ body {
 
 
 .faq-btn {
-  background-color: var(--white-color);
-  color: var(--p-color);
-  border-color: var(--primary-color);
+  background-color: white;
+  color: #717275;
+  border-color: #3DB5F9;
   transition: all 0.2s ease-in-out;
 }
 
 .faq-btn:hover {
-  background-color: var(--action-color);
-  color: var(--white-color);
-  box-shadow: 0 0 0 0.25rem var(--focus-ring);
-  border-color: var(--primary-color);
+  background-color: #0080C8;
+  color: white;
+  box-shadow: 0 0 0 0.25rem #3DB5F980;
+  border-color: #0080C8;
 }
 
 .faq-btn:focus,
 .faq-btn:active {
-  background-color: var(--deep-blue-color) !important;
-  color: var(--white-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring) !important;
-  border-color: var(--deep-blue-color) !important;
+  background-color: #0080C8 !important;
+  color: white !important;
+  box-shadow: 0 0 0 0.25rem #3DB5F980 !important;
+  border-color: #0080C8 !important;
 }
 
 
@@ -157,7 +137,7 @@ a {
 }
 
 a:hover {
-  color: var(--deep-blue-color);
+  color: var(--primary-color);
 }
 
 .section-padding {
@@ -172,7 +152,7 @@ a:hover {
   display: inline-block;
   text-decoration: none;
   border: 1px solid var(--border-color);
-  color: var(--deep-blue-color);
+  color: var(--primary-color);
   pointer-events: auto;
   font-weight: var(--font-weight-semibold);
   line-height: 40px;
@@ -191,8 +171,8 @@ a:hover {
 
 .custom-link::before {
   content: attr(data-hover);
-  background-color: var(--deep-blue-color);
-  color: var(--white-color);
+  background-color: var(--border-color);
+  color: var(--primary-color);
   position: absolute;
   top: 100%;
   bottom: 0;
@@ -479,7 +459,7 @@ strong {
 } 
 
 .timeline h3 {
-  background: var(--deep-blue-color);
+  background: var(--dark-color);
 }
 
 .timeline::before {
@@ -521,7 +501,7 @@ strong {
   left: 100%;
   transform: translate(0, -50%);
   width: 0;
-  border-left: 10px solid var(--deep-blue-color);
+  border-left: 10px solid var(--dark-color);
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
 }
@@ -538,7 +518,7 @@ strong {
   right: 100%;
   transform: translate(0, -50%);
   width: 0;
-  border-right: 10px solid var(--deep-blue-color);
+  border-right: 10px solid var(--dark-color);
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
 }
@@ -559,7 +539,7 @@ strong {
   left: 50%;
   transform: translate(-50%,0);
   background: var(--white-color);
-  box-shadow: 0 1rem 3rem rgba(69,69,68,.175);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175);
   z-index: 1;
 }
 
@@ -605,7 +585,7 @@ strong {
     left: auto;
     right: 100%;
     border-left: 0;
-    border-right: 10px solid var(--deep-blue-color);
+    border-right: 10px solid var(--dark-color);
     border-top: 10px solid transparent;
     border-bottom: 10px solid transparent;
   }
@@ -613,7 +593,7 @@ strong {
   .timeline-nodes:nth-child(even) h3::after {
     right: 100%;
     width: 0;
-    border-right: 10px solid var(--deep-blue-color);
+    border-right: 10px solid var(--dark-color);
     border-top: 10px solid transparent;
     border-bottom: 10px solid transparent;
   }
@@ -684,7 +664,7 @@ strong {
 }
 
 .reviews-carousel .owl-item.active.center .reviews-thumb {
-  background: var(--deep-blue-color);
+  background: var(--dark-color);
 }
 
 .reviews-carousel .owl-item.active.center .reviews-thumb,
@@ -752,7 +732,7 @@ strong {
   border-radius: 0;
   border: 0;
   border-bottom: 1px solid var(--border-color);
-  color: var(--p-color);
+  color: #6c757d;
   font-weight: var(--font-weight-normal);
   padding-top: 12px;
   padding-bottom: 12px;
@@ -761,7 +741,7 @@ strong {
 }
 
 .booking-form #submit-button {
-  background: var(--action-color);
+  background: var(--dark-color);
   border-bottom: 0;
   font-weight: var(--font-weight-semibold);
   color: var(--white-color);
@@ -770,7 +750,7 @@ strong {
 }
 
 .booking-form #submit-button:hover {
-  background: var(--deep-blue-color);
+  background: var(--primary-color);
 }
 
 /*---------------------------------------
@@ -813,7 +793,7 @@ strong {
 }
 
 .social-icon-link:hover {
-  color: var(--deep-blue-color);
+  color: var(--primary-color);
 }
 
 /*---------------------------------------
@@ -961,9 +941,8 @@ text-align: left;
   }
 }
 .faq-btn.active {
-  background-color: var(--deep-blue-color);
-  border-color: var(--deep-blue-color);
-  color: var(--white-color);
+  background-color: #0d6efd;
+  color: white;
 }
 
 #faq-answer-box {
@@ -974,10 +953,10 @@ text-align: left;
   #FAQ-Interattive #faq-answer-box { display: block !important; } /* fallback visibile se JS è off */
 }
 
-/* Modal "Grazie" con sfondo bianco e testo antracite */
+/* Modal "Grazie" con sfondo bianco e testo nero */
 .modal-thanks {
   background-color: var(--white-color); /* bianco */
-  color: var(--dark-color);             /* antracite */
+  color: var(--dark-color);             /* nero */
 }
 
 .modal-thanks .modal-header,
@@ -990,17 +969,17 @@ text-align: left;
 }
 
 .modal-thanks .btn-primary {
-  background-color: var(--action-color) !important; /* blu scuro */
+  background-color: var(--primary-color) !important; /* blu scuro */
   border-color: var(--primary-color) !important;
-  color: var(--white-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring);
+  color: #fff !important;
+  box-shadow: 0 0 0 0.25rem #3DB5F980;
 }
 
 .modal-thanks .btn-primary:hover,
 .modal-thanks .btn-primary:focus {
-  background-color: var(--deep-blue-color) !important; /* blu più scuro su hover */
-  border-color: var(--deep-blue-color) !important;
-  color: var(--white-color) !important;
+  background-color: #006eac !important; /* blu più scuro su hover */
+  border-color: #006eac !important;
+  color: #fff !important;
 }
 
 /* Priorità corretta: backdrop < modal < banner NON deve superare il modal */
@@ -1079,7 +1058,7 @@ text-align: left;
 }
 
 .google-reviews-topbar {
-  background: var(--white-color);
+  background: #ffffff;
   border: 1px solid rgba(0,128,200,.16);
   border-radius: 12px;
   box-shadow: 0 8px 28px rgba(0,128,200,.10);
@@ -1096,7 +1075,7 @@ text-align: left;
   align-items: center;
   flex-wrap: wrap;
   gap: 9px;
-  color: var(--dark-color);
+  color: #000;
   font-size: 15px;
   line-height: 1.2;
 }
@@ -1121,7 +1100,7 @@ text-align: left;
 
 .google-reviews-stars,
 .google-review-card-stars {
-  color: var(--primary-color);
+  color: #0080C8;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -1132,14 +1111,14 @@ text-align: left;
 }
 
 .google-reviews-separator {
-  color: var(--taupe-color);
+  color: #a8a8a8;
 }
 
 .google-reviews-write-btn {
-  border: 1px solid var(--primary-color);
+  border: 1px solid #0080C8;
   border-radius: 8px;
-  color: var(--deep-blue-color);
-  background: var(--white-color);
+  color: #0080C8;
+  background: #ffffff;
   font-weight: 700;
   font-size: 14px;
   padding: 8px 18px;
@@ -1149,9 +1128,9 @@ text-align: left;
 
 .google-reviews-write-btn:hover,
 .google-reviews-write-btn:focus {
-  background: var(--deep-blue-color);
-  color: var(--white-color);
-  box-shadow: 0 0 0 0.25rem var(--focus-ring);
+  background: #0080C8;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.25rem #3DB5F980;
 }
 
 .google-live-reviews-carousel {
@@ -1160,7 +1139,7 @@ text-align: left;
 
 .google-review-card {
   min-height: 268px;
-  background: var(--white-color);
+  background: #ffffff;
   border: 1px solid rgba(0,128,200,.12);
   border-radius: 14px;
   box-shadow: 0 8px 28px rgba(0,128,200,.12);
@@ -1202,8 +1181,8 @@ text-align: left;
   align-items: center;
   justify-content: center;
   flex: 0 0 24px;
-  background: var(--white-color);
-  box-shadow: 0 4px 12px rgba(69,69,68,.08);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
 }
 
 .google-review-provider svg {
@@ -1232,8 +1211,8 @@ text-align: left;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--action-color);
-  color: var(--white-color);
+  background: #0080C8;
+  color: #ffffff;
   font-weight: 700;
   font-size: 18px;
 }
@@ -1244,7 +1223,7 @@ text-align: left;
 
 .google-review-name {
   display: block;
-  color: var(--dark-color);
+  color: #000;
   font-weight: 700;
   font-size: 15px;
   line-height: 1.2;
@@ -1252,7 +1231,7 @@ text-align: left;
 
 .google-review-date {
   display: block;
-  color: var(--p-color);
+  color: #717275;
   font-size: 13px;
   line-height: 1.2;
   margin-top: 3px;
@@ -1274,7 +1253,7 @@ text-align: left;
 }
 
 .google-review-text {
-  color: var(--dark-color);
+  color: #000;
   font-size: 15px;
   line-height: 1.45;
   margin: 0;
@@ -1292,7 +1271,7 @@ text-align: left;
 .google-review-more {
   display: inline-block;
   margin-top: 8px;
-  color: var(--p-color);
+  color: #717275;
   font-size: 14px;
   font-weight: 600;
   border: 0;
@@ -1302,7 +1281,7 @@ text-align: left;
 
 .google-review-more:hover,
 .google-review-more:focus {
-  color: var(--deep-blue-color);
+  color: #0080C8;
 }
 
 .google-review-media {
@@ -1311,15 +1290,15 @@ text-align: left;
   border-radius: 10px;
   object-fit: cover;
   flex: 0 0 74px;
-  box-shadow: 0 8px 18px rgba(69,69,68,.12);
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
 }
 
 .google-reviews-loading,
 .google-reviews-empty {
-  background: var(--white-color);
+  background: #ffffff;
   border: 1px dashed rgba(0,128,200,.35);
   border-radius: 12px;
-  color: var(--p-color);
+  color: #717275;
   font-size: 16px;
   padding: 26px;
   text-align: center;
@@ -1341,9 +1320,9 @@ text-align: left;
   width: 34px;
   height: 34px;
   border-radius: 999px !important;
-  background: var(--white-color) !important;
-  color: var(--primary-color) !important;
-  box-shadow: 0 6px 20px rgba(69,69,68,.16);
+  background: #ffffff !important;
+  color: #0080C8 !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.16);
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -1356,8 +1335,8 @@ text-align: left;
 
 .google-live-reviews-carousel .owl-nav button.owl-prev:hover,
 .google-live-reviews-carousel .owl-nav button.owl-next:hover {
-  background: var(--deep-blue-color) !important;
-  color: var(--white-color) !important;
+  background: #0080C8 !important;
+  color: #ffffff !important;
 }
 
 .google-live-reviews-carousel .owl-dots {
@@ -1375,7 +1354,7 @@ text-align: left;
 
 .google-live-reviews-carousel .owl-dots .owl-dot.active span,
 .google-live-reviews-carousel .owl-dots .owl-dot:hover span {
-  background: var(--primary-color);
+  background: #0080C8;
 }
 
 @media screen and (max-width: 767px) {
@@ -1405,11 +1384,11 @@ text-align: left;
 /* === LA NOSTRA STORIA: titoli apribili + link scientifici chiaramente cliccabili === */
 .timeline h3 {
   padding: 0;
-  margin: 0; /* elimina la sottile fascia bianca sotto il titolo blu scuro */
+  margin: 0; /* elimina la sottile fascia bianca sotto il titolo nero */
 }
 
 .timeline-content {
-  overflow: hidden; /* mantiene il rettangolo blu scuro perfettamente aderente al box */
+  overflow: hidden; /* mantiene il rettangolo nero perfettamente aderente al box */
 }
 
 .timeline-toggle {
@@ -1422,7 +1401,7 @@ text-align: left;
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: var(--white-color);
+  color: #fff;
   font-family: inherit;
   font-size: 24px;
   font-weight: var(--font-weight-semibold);
@@ -1441,13 +1420,13 @@ text-align: left;
 
 .timeline-toggle:hover {
   background: rgba(255,255,255,.08);
-  color: var(--white-color);
+  color: #fff;
 }
 
 .timeline-toggle:focus-visible {
-  outline: 3px solid var(--light-blue-color);
+  outline: 3px solid #3DB5F9;
   outline-offset: -3px;
-  color: var(--white-color);
+  color: #fff;
 }
 
 .timeline-chevron {
@@ -1476,7 +1455,7 @@ text-align: left;
 /* Il link resta "RICERCHE CLINICHE", ma ora comunica chiaramente che è apribile */
 .timeline .timeline-research-link,
 .timeline .timeline-research-link:visited {
-  color: var(--deep-blue-color);
+  color: var(--primary-color);
   font-weight: var(--font-weight-bold);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -1485,7 +1464,7 @@ text-align: left;
 
 .timeline .timeline-research-link:hover,
 .timeline .timeline-research-link:focus {
-  color: var(--deep-blue-color);
+  color: #006eac;
   text-decoration-thickness: 2px;
 }
 
@@ -1528,96 +1507,3 @@ text-align: left;
     margin-bottom: 1rem !important;
   }
 }
-
-
-/* === Coerenza cromatica: componenti Bootstrap effettivamente utilizzati === */
-.navbar.bg-light,
-#cookie-banner.bg-light {
-  background-color: var(--section-bg-color) !important;
-}
-
-.navbar-nav .nav-link,
-.navbar-brand strong,
-#cookie-banner p,
-#cookie-banner p a,
-.site-footer p,
-.site-footer a,
-.site-footer .list-group-item {
-  color: var(--dark-color);
-}
-
-.navbar-nav .nav-item.active .nav-link,
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link:focus,
-.site-footer a:hover,
-#cookie-banner a:hover {
-  color: var(--deep-blue-color);
-}
-
-.text-muted { color: var(--p-color) !important; }
-.border, .border-top, .list-group-item { border-color: var(--border-color) !important; }
-.modal-content { color: var(--dark-color); }
-.modal-thanks .btn-close { filter: none; }
-
-.btn-primary {
-  background-color: var(--action-color);
-  border-color: var(--action-color);
-  color: var(--white-color);
-}
-
-.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
-.btn-primary.active {
-  background-color: var(--deep-blue-color);
-  border-color: var(--deep-blue-color);
-  color: var(--white-color);
-}
-
-.btn-outline-primary:not(.faq-btn) {
-  color: var(--deep-blue-color);
-  border-color: var(--primary-color);
-}
-
-.btn-outline-primary:not(.faq-btn):hover,
-.btn-outline-primary:not(.faq-btn):focus,
-.btn-outline-primary:not(.faq-btn):active {
-  background-color: var(--deep-blue-color);
-  border-color: var(--deep-blue-color);
-  color: var(--white-color);
-}
-
-.btn-outline-secondary {
-  color: var(--p-color);
-  border-color: var(--title-color);
-}
-
-.btn-outline-secondary:hover,
-.btn-outline-secondary:focus,
-.btn-outline-secondary:active {
-  background-color: var(--dark-color);
-  border-color: var(--dark-color);
-  color: var(--white-color);
-}
-
-.form-control:focus, .form-check-input:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 .25rem var(--focus-ring);
-}
-
-.form-check-input:checked {
-  background-color: var(--deep-blue-color);
-  border-color: var(--deep-blue-color);
-}
-
-.btn-primary:focus, .btn-outline-primary:focus, .btn-outline-secondary:focus,
-.btn-check:focus + .btn-primary, .btn-check:focus + .btn-outline-primary,
-.btn-check:focus + .btn-outline-secondary {
-  box-shadow: 0 0 0 .25rem var(--focus-ring);
-}
-
-/* Gli stati di messa a fuoco rimangono riconoscibili anche senza il mouse. */
-.faq-btn:focus-visible, .custom-link:focus-visible, .navbar-toggler:focus-visible,
-.google-reviews-write-btn:focus-visible, .google-review-more:focus-visible {
-  outline: 2px solid var(--deep-blue-color);
-  outline-offset: 3px;
-}
-
