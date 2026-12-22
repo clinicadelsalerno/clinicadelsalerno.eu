@@ -59,11 +59,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/bootstrap-icons.css" rel="stylesheet">
-    <link href="css/owl.carousel.min.css" rel="stylesheet">
-    <link href="css/owl.theme.default.min.css" rel="stylesheet">
-    <link href="css/templatemo-medic-care.css" rel="stylesheet">
+    <link href="css/librerie.css" rel="stylesheet">
+    <link href="css/clinica.css" rel="stylesheet">
 
    <!-- Favicons -->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -73,184 +70,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="manifest" href="images/icons/site.webmanifest">
 <meta name="theme-color" content="#0080C8">
-<style>
-
-/* === Cookie banner: colori e dimensioni aggiornati === */
-#cookie-banner {
-  padding: .5rem .75rem !important;
-  font-size: .9rem !important;
-}
-#cookie-banner .btn {
-  padding: .35rem .7rem !important;
-  font-size: .875rem !important;
-}
-/* Pulsanti conforme FAQ con blu scuro della Clinica del Salerno */
-#cookie-accept.btn {
-  background-color: var(--action-color) !important;
-  border-color: var(--primary-color) !important;
-  color: var(--white-color) !important;
-}
-#cookie-accept.btn:hover,
-#cookie-accept.btn:focus {
-  background-color: var(--deep-blue-color) !important; /* blu scuro ufficiale su hover */
-  border-color: var(--deep-blue-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring) !important;
-  color: var(--white-color) !important;
-}
-#cookie-decline.btn {
-  background-color: var(--white-color) !important;
-  color: var(--deep-blue-color) !important;
-  border-color: var(--primary-color) !important;
-}
-#cookie-decline.btn:hover,
-#cookie-decline.btn:focus {
-  background-color: var(--action-color) !important;
-  color: var(--white-color) !important;
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring) !important;
-}/* Preferenze = come Rifiuta (outline blu scuro) */
-#cookie-preferences.btn {
-  background-color: var(--white-color) !important;
-  color: var(--deep-blue-color) !important;
-  border-color: var(--primary-color) !important;
-}
-#cookie-preferences.btn:hover,
-#cookie-preferences.btn:focus {
-  background-color: var(--action-color) !important;
-  color: var(--white-color) !important;
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring) !important;
-}
-/* === Pulsanti dei MODAL: blu scuro della Clinica === */
-.modal .btn-primary{
-  background-color:var(--action-color) !important;
-  border-color:var(--primary-color) !important;
-  color:var(--white-color) !important;
-}
-.modal .btn-primary:hover,
-.modal .btn-primary:focus{
-  background-color:var(--deep-blue-color) !important;
-  border-color:var(--deep-blue-color) !important;
-  box-shadow:0 0 0 0.25rem var(--focus-ring) !important;
-}
-
-.modal .btn-outline-primary{
-  background-color:var(--white-color) !important;
-  color:var(--deep-blue-color) !important;
-  border-color:var(--primary-color) !important;
-}
-.modal .btn-outline-primary:hover,
-.modal .btn-outline-primary:focus{
-  background-color:var(--action-color) !important;
-  color:var(--white-color) !important;
-  border-color:var(--primary-color) !important;
-  box-shadow:0 0 0 0.25rem var(--focus-ring) !important;
-}
-/* === WhatsApp discreto (solo mobile) – cerchio 30% trasparente, icona sempre piena, con X === */
-.wzp-wa{
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 1035; /* sotto cookie banner/modal, sopra contenuti */
-  display: none; /* desktop: nascosto */
-}
-
-@media (max-width: 767.98px){
-  .wzp-wa{ display: block; }
-}
-
-.wzp-wa-fab{
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* 30% trasparenza SOLO sul cerchio = 70% opaco */
-  background: rgba(0,78,123,.70);
-  color: var(--white-color);
-  text-decoration: none;
-
-  box-shadow: 0 10px 30px rgba(69,69,68,.18);
-  transform: translateY(10px);
-
-  opacity: 0;               /* solo per animazione di entrata */
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.wzp-wa-fab i{
-  font-size: 22px;
-  line-height: 1;
-  color: currentColor;      /* icona sempre bianca come il link */
-}
-
-/* evita “colori strani” dopo il click */
-.wzp-wa-fab:visited{ color:var(--white-color); }
-.wzp-wa-fab:hover{ color:var(--white-color); }
-
-/* visibilità */
-.wzp-wa.is-visible .wzp-wa-fab{
-  opacity: 1;               /* elemento visibile, ma sfondo resta rgba(.70) */
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-/* feedback al tap: aumenta SOLO lo sfondo (icona resta piena) */
-.wzp-wa.is-visible .wzp-wa-fab:active{
-  background: rgba(0,78,123,.90);
-}
-
-/* X piccola in alto a sinistra */
-.wzp-wa-close{
-  position: absolute;
-  left: -6px;
-  top: -6px;
-
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-
-  border: 1px solid rgba(69,69,68,.12);
-  background: rgba(255,255,255,.92);
-  color: var(--deep-blue-color);
-
-  font-size: 14px;
-  line-height: 16px;
-  padding: 0;
-
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity .2s ease, transform .2s ease;
-}
-
-.wzp-wa.is-visible .wzp-wa-close{
-  opacity: .95;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.wzp-wa-close:active,
-.wzp-wa-close:focus-visible{
-  outline: none;
-  box-shadow: 0 0 0 0.25rem var(--focus-ring);
-}
-
-/* Avviso fiscale: banner nel flusso della pagina, indipendente dai cookie */
-.cds-tax-notice{display:flex;align-items:center;gap:14px;max-width:1320px;margin:12px auto 16px;padding:14px 20px;background:var(--warm-bg-color);border:1px solid var(--taupe-color);border-left:4px solid var(--taupe-color);border-radius:8px;color:var(--dark-color);}
-.cds-tax-notice svg{flex:0 0 26px;width:26px;height:26px;color:var(--deep-blue-color);}
-.cds-tax-copy{flex:1;min-width:0;font-size:14px;line-height:1.45;}
-.cds-tax-copy strong{display:block;font-size:16px;color:var(--dark-color);margin-bottom:2px;}
-.cds-tax-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;border-radius:6px;background:var(--action-color);color:var(--white-color)!important;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;}
-.cds-tax-link:hover{background:var(--deep-blue-color);}
-.cds-tax-link:focus-visible,.cds-tax-faq:focus-visible{outline:3px solid var(--primary-color);outline-offset:3px;}
-.cds-tax-faq{display:block;color:var(--deep-blue-color);text-align:center;font-size:14px;font-weight:600;text-decoration:underline;margin:-5px 0 15px;}
-@media(max-width:767.98px){.cds-tax-notice{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px 11px;margin:10px 12px 14px;padding:12px;}.cds-tax-notice svg{align-self:start;margin-top:3px;}.cds-tax-link{grid-column:2;justify-self:start;white-space:normal;}.cds-tax-copy strong{font-size:15px;}}
-    </style>
   </head>
   <body id="top">
     <main>
@@ -288,7 +107,7 @@
       </div>
 
 
-      <section class="hero" id="hero">
+      <section class="cds-intro" id="hero">
         <div class="container">
           <div class="row">
             <div class="col-12">
@@ -306,19 +125,19 @@
                 </div>
               </div>
 
-              <div class="heroText d-flex flex-column justify-content-center">
+              <div class="cds-intro-copy d-flex flex-column justify-content-center">
                 <h1 class="mt-auto mb-2">
-                  <div class="animated-info">
-                    <span class="animated-item">Respira</span>
-                    <span class="animated-item">Dormi</span>
-                    <span class="animated-item">Vivi</span>
+                  <div class="cds-claim-rotation">
+                    <span class="cds-claim-word">Respira</span>
+                    <span class="cds-claim-word">Dormi</span>
+                    <span class="cds-claim-word">Vivi</span>
                   </div>
                   Meglio
                 </h1>
                 <p class="mb-4">L'Haloterapia Controllata è l'unico trattamento naturale scientificamente comprovato, a base di sale secco micronizzato ionizzato, in grado di migliorare la salute delle tue vie respiratorie e della cute, garantendoti la sicurezza e l'efficacia che cerchi.</p>
-                <div class="heroLinks d-flex flex-wrap align-items-center">
-                  <a class="custom-link me-4" href="#Haloterapia-Controllata" data-hover="SCOPRI">SCOPRI</a>
-                  <p class="contact-phone mb-0"><i class="bi-phone"></i> <a href="tel:+393784180878" class="text-decoration-none">+39 378 418 0878</a></p>
+                <div class="cds-intro-actions d-flex flex-wrap align-items-center">
+                  <a class="cds-discover-link me-4" href="#Haloterapia-Controllata" data-hover="SCOPRI">SCOPRI</a>
+                  <p class="cds-phone mb-0"><i class="bi-phone"></i> <a href="tel:+393784180878" class="text-decoration-none">+39 378 418 0878</a></p>
                 </div>
               </div>
             </div>
@@ -326,7 +145,7 @@
         </div>
       </section>
 
-      <section class="section-padding" id="Haloterapia-Controllata">
+      <section class="cds-section-space" id="Haloterapia-Controllata">
         <div class="container">
           <div class="row">
             <div class="col-lg-6 col-md-6 col-12">
@@ -355,7 +174,7 @@
 
             </div>
             <div class="col-lg-4 col-md-5 col-12 mx-auto">
-              <div class="featured-circle bg-white shadow-lg d-flex justify-content-center align-items-center">
+              <div class="cds-logo-circle bg-white shadow-lg d-flex justify-content-center align-items-center">
                 <img src="images/logo-clinica/logo-clinica.png" alt="logo-clinica" class="img-fluid rounded-circle" style="max-width: 333px;">
               </div>
             </div>
@@ -377,129 +196,129 @@
       </section>
 
       <!-- LA STORIA: timeline compatta con approfondimenti apribili -->
-      <section class="section-padding pb-0" id="timeline">
+      <section class="cds-section-space pb-0" id="timeline">
         <div class="container">
           <div class="row">
             <h2 class="text-center mb-lg-5 mb-4">La nostra Storia</h2>
             
-            <div class="timeline">
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes">
-                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+            <div class="cds-history">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row">
+                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-1843">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-1843">
                       <span>La scoperta scientifica</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-1843" hidden>
+                  <div class="cds-history-details" id="timeline-detail-1843" hidden>
                     <p>Il medico polacco Feliks Boczkowski scopre i benefici dell’aria salmastra secca per le vie respiratorie, studiando i minatori delle miniere di sale di Wielcza, i quali, nonostante le condizioni lavorative estreme, non soffrivano di patologie dell’apparato respiratorio. Un'antica forma di trattamento naturale, nota con il nome di speleoterapia, si sviluppa nell'Est Europa</p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi-lightbulb timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi-lightbulb cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>1843</time>
                 </div>
               </div>
 
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes my-lg-5 my-4">
-                <div class="col-9 col-md-5 ms-md-4 ms-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row my-lg-5 my-4">
+                <div class="col-9 col-md-5 ms-md-4 ms-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-anni90">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-anni90">
                       <span>Studi medici pioneristici</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-anni90" hidden>
-                    <p> Vengono svolte  le prime <a class="timeline-research-link" href="https://pubmed.ncbi.nlm.nih.gov/10161255/" target="_blank" rel="noopener noreferrer" title="Apri le ricerche cliniche in una nuova scheda"><strong>RICERCHE CLINICHE</strong> <i class="bi bi-box-arrow-up-right research-link-icon" aria-hidden="true"></i><span class="visually-hidden"> (si apre in una nuova scheda)</span></a> in Europa che confermano gli importanti effetti positivi del sale micronizzato per le malattie respiratorie e cutanee. Nasce così l'Haloterapia Controllata, svolta in un ambiente protetto in una stanza dedicata.</p>
+                  <div class="cds-history-details" id="timeline-detail-anni90" hidden>
+                    <p> Vengono svolte  le prime <a class="cds-history-research-link" href="https://pubmed.ncbi.nlm.nih.gov/10161255/" target="_blank" rel="noopener noreferrer" title="Apri le ricerche cliniche in una nuova scheda"><strong>RICERCHE CLINICHE</strong> <i class="bi bi-box-arrow-up-right cds-research-link-icon" aria-hidden="true"></i><span class="visually-hidden"> (si apre in una nuova scheda)</span></a> in Europa che confermano gli importanti effetti positivi del sale micronizzato per le malattie respiratorie e cutanee. Nasce così l'Haloterapia Controllata, svolta in un ambiente protetto in una stanza dedicata.</p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi-journal-text timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi-journal-text cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 pe-md-3 pe-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 pe-md-3 pe-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>Anni 90'</time>
                 </div>
               </div>
 
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes">
-                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row">
+                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-1991">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-1991">
                       <span>I primi dispositivi medici</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-1991" hidden>
+                  <div class="cds-history-details" id="timeline-detail-1991" hidden>
                     <p>Viene lanciato sul mercato, da un'azienda leader nel settore medicale, il primo micronizzatore salino in grado di replicare gli effetti curativi dell'Haloterapia Controllata, grazie ad un dispositvo integrato che misura costantemente la concentrazione di sale nella stanza dove viene istallato.  </p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi-gear timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi-gear cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>1991</time>
                 </div>
               </div>
 
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes my-lg-5 my-4">
-                <div class="col-9 col-md-5 ms-md-4 ms-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row my-lg-5 my-4">
+                <div class="col-9 col-md-5 ms-md-4 ms-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-2006">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-2006">
                       <span>Terapia medica riconosciuta</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-2006" hidden>
+                  <div class="cds-history-details" id="timeline-detail-2006" hidden>
                     <p class="mb-0 pb-0">Dopo 15 anni di studi scientifici svolti con quel pioneristico dispositivo, e con le sue successive versioni aggiorante sempre più perfezionate, sono stati pubblicati centinaia di studi medici, grazie ai quali l'Haloterapia Controllata è diventata uno standard di cura in diverse nazioni.</p>
                     <p>L'azienda produce così il suo primo halogeneratore ad uso medicale al mondo, classe II A, marcato CE.</p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi-award timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi-award cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 pe-md-3 pe-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 pe-md-3 pe-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>2006</time>
                 </div>
               </div>
 
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes">
-                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row">
+                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-2024">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-2024">
                       <span>Apre a Salerno il primo centro di Haloterapia Controllata</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-2024" hidden>
+                  <div class="cds-history-details" id="timeline-detail-2024" hidden>
                     <p>Dopo ulteriori anni di miglioramento e consolidamento nel mercato, con migliaia di istallazioni nel Mondo, la Clinica del Salerno decide di portare ai pazienti della provincia campana la sicurezza ed efficacia proprio della più recente versione di quello stesso dispositivo medico, riferimento mondiale per l'Haloterapia Controllata.</p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi-gem timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi-gem cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>2024</time>
                 </div>
               </div>
 
-              <div class="row g-0 justify-content-end justify-content-md-around align-items-start timeline-nodes">
-                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 timeline-content bg-white shadow-lg">
+              <div class="row g-0 justify-content-end justify-content-md-around align-items-start cds-history-row">
+                <div class="col-9 col-md-5 me-md-4 me-lg-0 order-3 order-md-1 cds-history-card bg-white shadow-lg">
                   <h3 class="text-light">
-                    <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-futuro">
+                    <button class="cds-history-toggle" type="button" aria-expanded="false" aria-controls="timeline-detail-futuro">
                       <span>La nostra missione</span>
-                      <i class="bi bi-chevron-down timeline-chevron" aria-hidden="true"></i>
+                      <i class="bi bi-chevron-down cds-history-chevron" aria-hidden="true"></i>
                     </button>
                   </h3>
-                  <div class="timeline-details" id="timeline-detail-futuro" hidden>
+                  <div class="cds-history-details" id="timeline-detail-futuro" hidden>
                     <p>Secondo la visione della Clinica del Salerno, la <strong>salute</strong> di ciascuno di noi non coincide con l'eliminazione il prima possibile dei sintomi per massimizzare la produttività lavorativa o scolastica, come fossimo macchine, ma, in accordo con la definizione dell'OMS, <strong>uno stato di equilibrio e completo benessere, sia fisico che mentale</strong>. Assieme all'Associazione Mondiale di Haloterapia, di cui facciamo parte, diversi otorinolaringoiatri, pneumologi e dermatologi che condividono questo approccio, ambiamo a trasmettere una cultura della <strong>cura</strong> dell'apparato repiratorio e della cute, <strong>scientificamente comprovata</strong>, attenta al paziente, lenta (<strong>slow-health</strong>) e <strong>sostenibile</strong>. </p>
                   </div>
                 </div>
-                <div class="col-3 col-sm-1 order-2 timeline-icons text-md-center">
-                  <i class="bi bi-eye-fill timeline-icon"></i>
+                <div class="col-3 col-sm-1 order-2 cds-history-marker text-md-center">
+                  <i class="bi bi-eye-fill cds-history-icon"></i>
                 </div>
-                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 timeline-date">
+                <div class="col-9 col-md-5 ps-md-3 ps-lg-0 order-1 order-md-3 py-4 cds-history-date">
                   <time>Uno sguardo sul Futuro...</time>
                 </div>
               </div>
@@ -510,7 +329,7 @@
       </section>
 
       <!-- RECENSIONI GOOGLE DINAMICHE -->
-      <section class="section-padding pb-0" id="Testimonianze">
+      <section class="cds-section-space pb-0" id="Testimonianze">
         <div class="container">
           <div class="row">
             <div class="col-12">
@@ -545,7 +364,7 @@
       </section>
 
       <!-- FAQ -->
-      <section class="section-padding pb-0" id="FAQ-Interattive">
+      <section class="cds-section-space pb-0" id="FAQ-Interattive">
         <div class="container">
           <h2 class="text-center mb-lg-5 mb-4">Domande</h2>
           <div class="row">
@@ -585,11 +404,11 @@
       </section>
 
      <!-- SCRIVICI -->
-<section class="section-padding" id="Scrivici">
+<section class="cds-section-space" id="Scrivici">
   <div class="container">
     <div class="row">
       <div class="col-lg-8 col-12 mx-auto">
-        <div class="booking-form">
+        <div class="cds-contact-form">
           <h2 class="text-center mb-lg-3 mb-2">Scrivici</h2>
 
           <form id="contactForm" action="https://formspree.io/f/xpwjbvvg" method="POST">
@@ -700,7 +519,7 @@
 
 
 
-    <footer class="site-footer section-padding pb-0" id="Contatti">
+    <footer class="cds-footer cds-section-space pb-0" id="Contatti">
       <div class="container">
         <div class="row">
           <div class="col-lg-4 me-auto col-12">
@@ -731,11 +550,11 @@
           </div>
           <div class="col-lg-3 col-md-6 col-12 ms-auto">
             <h5 class="mb-lg-4 mb-3">Socials</h5>
-            <ul class="social-icon">
-              <li><a href="https://m.facebook.com/61566811559559/" class="social-icon-link bi-facebook" aria-label="Facebook"></a></li>
-              <li><a href="https://www.instagram.com/clinicadelsalerno/" class="social-icon-link bi-instagram" aria-label="Instagram"></a></li>
-              <li><a href="https://wa.me/393784180878" class="social-icon-link bi-whatsapp" aria-label="WhatsApp"></a></li>
-              <br><br><p class="contact-phone mb-0"><i class="bi-phone"></i> <a href="tel:+393784180878" class="text-decoration-none">+39 378 418 0878</a></p>
+            <ul class="cds-social-list">
+              <li><a href="https://m.facebook.com/61566811559559/" class="cds-social-link bi-facebook" aria-label="Facebook"></a></li>
+              <li><a href="https://www.instagram.com/clinicadelsalerno/" class="cds-social-link bi-instagram" aria-label="Instagram"></a></li>
+              <li><a href="https://wa.me/393784180878" class="cds-social-link bi-whatsapp" aria-label="WhatsApp"></a></li>
+              <br><br><p class="cds-phone mb-0"><i class="bi-phone"></i> <a href="tel:+393784180878" class="text-decoration-none">+39 378 418 0878</a></p>
             </ul>
             
 <!-- (fine lista Social) — rimuovo i link dalla colonna Socials -->
@@ -973,259 +792,9 @@ style="text-decoration:underline;">link indicato</a>
   </a>
 </div>
 
-    <!-- JAVASCRIPT FILES -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/scrollspy.min.js"></script>
-
-    <!-- SHIM: evita errore $(...).scrollspy se plugin non presente -->
-    <script>
-      (function($){ if ($ && !$.fn.scrollspy) { $.fn.scrollspy = function(){ return this; }; } })(window.jQuery);
-    </script>
-
-    <script src="js/custom.js"></script>
-
-<script>
-(function(){
-  const wrap  = document.getElementById('wzp-wa');
-  const close = document.getElementById('wzp-wa-close');
-  if (!wrap || !close) return;
-
-  const mq = window.matchMedia('(max-width: 767.98px)');
-
-  // === Regola: mostra dopo 4 "scroll" reali (1 scroll = 1 swipe/burst) ===
-  const TARGET = 4;
-  const END_BURST_MS = 260;     // fine swipe: nessun evento scroll per 260ms
-  const MIN_BURST_PX = 140;     // ignora micro scroll involontari
-  const COOLDOWN_MS = 420;      // evita doppi conteggi da inerzia/elasticità iOS
-
-  let dismissed = false;        // non viene salvato: ogni riapertura riparte
-  let shown = false;
-
-  let count = 0;
-
-  let burstTimer = null;
-  let burstStartY = 0;
-  let lastY = 0;
-  let lastCountTs = 0;
-  let bursting = false;
-
- function hide(){
-  // Evita warning: non impostare aria-hidden se il focus è ancora dentro il widget
-  if (wrap.contains(document.activeElement)) {
-    document.activeElement.blur();
-  }
-  wrap.classList.remove('is-visible');
-  wrap.setAttribute('aria-hidden','true');
-}
-
-  function detach(){
-    window.removeEventListener('scroll', onScroll);
-    if (burstTimer) { clearTimeout(burstTimer); burstTimer = null; }
-    bursting = false;
-  }
-
-  function show(){
-    if (shown || dismissed || !mq.matches) return;
-    shown = true;
-    wrap.classList.add('is-visible');
-    wrap.setAttribute('aria-hidden','false');
-    detach();
-  }
-
-  function endBurst(){
-    burstTimer = null;
-    if (!bursting) return;
-
-    bursting = false;
-
-    const delta = Math.abs(lastY - burstStartY);
-    const now = Date.now();
-
-    // 1) scarta micro-scroll
-    if (delta < MIN_BURST_PX) return;
-
-    // 2) scarta conteggi troppo ravvicinati (anti-doppio conteggio per inerzia)
-    if ((now - lastCountTs) < COOLDOWN_MS) return;
-
-    lastCountTs = now;
-    count += 1;
-
-    if (count >= TARGET) show();
-  }
-
-  function onScroll(){
-    if (!mq.matches || dismissed || shown) return;
-
-    const y = window.scrollY;
-    lastY = y;
-
-    if (!bursting) {
-      bursting = true;
-      burstStartY = y;
-    }
-
-    if (burstTimer) clearTimeout(burstTimer);
-    burstTimer = setTimeout(endBurst, END_BURST_MS);
-  }
-
-  function start(){
-    hide();
-    shown = false;
-    count = 0;
-
-    bursting = false;
-    burstStartY = window.scrollY;
-    lastY = window.scrollY;
-    lastCountTs = 0;
-
-    detach();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  close.addEventListener('click', function(){
-    dismissed = true;
-    hide();
-    detach();
-  });
-
-  function init(){
-    hide();
-
-    if (!mq.matches) { detach(); return; }
-    if (dismissed)  { detach(); return; }
-
-    start();
-  }
-
-  if (mq.addEventListener) mq.addEventListener('change', init);
-  else if (mq.addListener) mq.addListener(init);
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-
-
-    <!-- CONSENSO + CLARITY loader + FAQ mobile inline (nessuno scroll) -->
-
-<script>
-  (function(){
-    const KEY = 'cds_consent_v1';
-    const MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000; // ~6 mesi
-    const CLARITY_ID = 'YOUR-CLARITY-ID'; // <-- Sostituisci con il tuo ID
-    const banner = document.getElementById('cookie-banner');
-    const openPrefsLink = document.getElementById('open-cookie-preferences');
-    const prefsModalEl = document.getElementById('cookiePrefsModal');
-    const prefsModal = prefsModalEl ? new bootstrap.Modal(prefsModalEl) : null;
-
-    function getConsent(){
-  try{
-    const obj = JSON.parse(localStorage.getItem(KEY)) || null;
-    if (!obj || !obj.ts) return null;                // se manca o è vecchio, trattalo come assente
-    const expired = (Date.now() - obj.ts) > MAX_AGE_MS;
-    return expired ? null : obj;                     // se scaduto → forza riapertura banner
-  }catch(e){
-    return null;}
-}
-
-    function setConsent(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); }
-
-    function loadClarity(){
-      if (window.clarity) return;
-      (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){ (c[a].q=c[a].q||[]).push(arguments) };
-        t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i;
-        y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
-      })(window, document, 'clarity', 'script', "t1zg4nene4");
-    }
-    function applyConsent(consent){
-      if (!consent) { banner && (banner.style.display='block'); return; }
-      banner && (banner.style.display='none');
-      if (consent.analytics === true) loadClarity();
-    }
-
-    // Init
-    applyConsent(getConsent());
-
-    // Banner
-    document.getElementById('cookie-accept').addEventListener('click', function(){
-      const c={analytics:true, ts:Date.now()}; setConsent(c); applyConsent(c);
-    });
-    document.getElementById('cookie-decline').addEventListener('click', function(){
-      const c={analytics:false, ts:Date.now()}; setConsent(c); applyConsent(c);
-    });
-    document.getElementById('cookie-preferences').addEventListener('click', function(){
-      if (!prefsModal) return;
-      const c = getConsent();
-      document.getElementById('consent-analytics').checked = !!(c && c.analytics);
-      prefsModal.show();
-    });
-    if (openPrefsLink) openPrefsLink.addEventListener('click', function(e){
-      e.preventDefault(); document.getElementById('cookie-preferences').click();
-    });
-    document.getElementById('save-cookie-prefs').addEventListener('click', function(){
-      const c={analytics: document.getElementById('consent-analytics').checked, ts:Date.now()};
-      setConsent(c); applyConsent(c); prefsModal && prefsModal.hide();
-    });
-
-    // ===== FAQ inline su mobile (nessuno scroll/viewport) =====
-    document.addEventListener('DOMContentLoaded', function () {
-      var isMobile = window.matchMedia('(max-width: 767.98px)');
-      var buttons = document.querySelectorAll('.faq-btn');
-
-      var faqAnswers = [
-        "L'Haloterapia Controllata è un trattamento naturale che prevede la respirazione di particelle ionizzate di sale micronizzato al momento, in un ambiente confinato e controllato.",
-        "Perché senza un sensore, che monitora e regola costantemente la concentrazione salina, erogando più sale micronizzato quando è necessario, l'efficacia del trattamento risulterebbe dipendente dalla capacità polmonare dei pazienti e dal loro numero nella stanza. Due adulti, ad esempio, respirano mediamente il doppio di uno solo. Per questo non è efficace erogare una stessa quantità standardizzata di sale a diverse persone.",
-        "Perché le particelle, che si formano in seguito alla micronizzazione fatta al momento, si ionizzano, garantendo i benefici che il sale già frantumato non può offrire. Inoltre, riescono a rimanere separate tra loro senza l'uso di additivi iodati o di sale non polverizzato, raggiungendo così anche le basse vie respiratorie.",
-        "Sì. Utilizziamo un dispositivo medico certificato dal ministero della Salute Italiano, marcato CE, alimentato da un impianto elettrico ad uso medicale e siamo in possesso di tutte le autorizzazioni necessarie per espletare l’attività di Haloterapia Controllata.",
-        "Almeno 12 sedute, minimo 2-3 volte a settimana. La durata complessiva di un appuntamento per una singola seduta è di 40 minuti, con una permanenza nella stanza del sale pari ad almeno 30 minuti di effettiva erogazione.",
-        "In letteratura scientifica L'Haloterapia Controllata è indicata come supporto in ambito respiratorio e dermatologico, in particolare per rinite/allergie respiratorie, rinosinusite/sinusite, asma, bronchite, BPCO, adenoidi e tonsille ingrossate, e per condizioni cutanee come dermatite atopica/eczema e psoriasi.",
-        "Sì. I bambini non tollerano costrizioni al volto, trattamenti invasivi e ambienti claustrofobici. Grazie alla capiente stanza ricoperta di sale, i tanti giochi che mettiamo a disposizione, i mille colori delle luci e la musica personalizzata, i bambini potranno usufruire del trattamento divertendosi in un ambiente che apparirà loro magico.",
-        "Cloruro di sodio con grado di purezza farmaceutica, conforme alla Farmacopea Europea, acquistato da entri terzi; non abbiamo divisioni con le quali ci autocerfichiamo la purezza del sale e non adoperiamo sale alimentare iodato né altri additivi antiagglomeranti. Il sale grosso a terra (e sulle pareti), invece, ha una funzione quasi del tutto estetica e antisettica e viene regolarmente sostituito.",
-        "Perché i sali colorati sono impuri (2-5%). Vengono spacciati come ricchi di svariati 'oligoelementi'; in realtà si tratta di metalli cancerogeni o tossici, se respirati. Facciamo mangiare spinaci ai nostri bambini, ma non ci sogneremmo mai di far inalare loro polvere di ferro.",
-        "Perché i costi della pubblicità sono pagati dal paziente (ci aveva mai pensato?). L’Haloterapia Controllata NON è un metodo commerciale di franchising per massimizzare i profitti, ma un trattamento naturale che da oltre trent’anni è riconosciuto nel Mondo come un riferimento per la cura delle malattie respiratorie e cutanee.",
-        "Copriscarpe e cuffietta monouso che forniamo gratuitamente noi. I bambini, invece, un paio di calzini puliti sopra quelli che indossano, in modo da poter giocare nel sale sul pavimento liberamente, come in spiaggia. La stanza dispone di poltrone ergonomiche con poggiatesta. Consigliamo un abbigliamento comodo.",
-        "Le controindicazioni più comuni nei pazienti sani possono essere una leggera secchezza nasale-orofaringea e uno stimolo tussigeno con conseguente espettorazione come effetto benefico della mobilitazione del muco. Per condizioni cliniche particolari sarà in ogni caso somministrato un consenso informato prima del trattamento.",
-        "In base al numero di sedute acquistate, il prezzo a persona per una seduta singola di un ciclo parte da circa 21 euro. Chi accompagna un bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme, oppure per i pazienti over 65.",
-        "No. Le sedute di haloterapia non sono attualmente detraibili come spese sanitarie, secondo la Circolare n. 3/E del 2 marzo 2016 dell'Agenzia delle Entrate, risposta 1.1. Un effettivo noleggio di dispositivo medico è un'operazione distinta e soggetta a specifiche condizioni. Leggi il nostro avviso a tutela dei contribuenti."
-      ];
-
-      window.showAnswer = function(index){
-        var buttons = document.querySelectorAll('.faq-btn');
-        buttons.forEach(function(btn, i){
-          if (i === index) { btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); }
-          else { btn.classList.remove('active'); btn.setAttribute('aria-pressed','false'); }
-        });
-
-        // Desktop: aggiorna box centrale
-        if (!isMobile.matches) {
-          var defaultImg = document.getElementById('faq-default-img');
-          var answerText = document.getElementById('faq-answer-text');
-          if (defaultImg) defaultImg.classList.add('d-none');
-          if (answerText) { answerText.textContent = faqAnswers[index]; answerText.classList.remove('d-none'); }
-          return;
-        }
-
-        // Mobile: risposta subito sotto il pulsante cliccato
-        var clicked = buttons[index]; if (!clicked) return;
-        var next = clicked.nextElementSibling; var container = null;
-        if (next && next.classList && next.classList.contains('faq-inline-answer')) {
-          container = next;
-        } else {
-          container = document.createElement('div');
-          container.className = 'faq-inline-answer';
-          container.innerHTML = '<p></p>';
-          clicked.parentNode.insertBefore(container, clicked.nextSibling);
-        }
-        container.querySelector('p').textContent = faqAnswers[index];
-
-        // Chiudi eventuali altri pannelli aperti
-        document.querySelectorAll('.faq-inline-answer').forEach(function(el){ if (el !== container) el.remove(); });
-      };
-    });
-  })();
-</script>
+    <!-- Librerie e interazioni (ordine di esecuzione invariato). -->
+    <script src="js/librerie.js"></script>
+    <script src="js/clinica.js"></script>
 
 <!-- MODAL: Cookie Policy -->
 <div class="modal fade" id="cookiePolicyModal" tabindex="-1" aria-labelledby="cookiePolicyLabel" aria-hidden="true">

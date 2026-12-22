@@ -1,3 +1,4 @@
+/* Clinica del Salerno — interazioni della pagina principale. */
 (function ($) {
   
   "use strict";
@@ -7,7 +8,6 @@
         $(".navbar-collapse").collapse('hide');
     });
 
-    // Banner Carousel
     // Banner Carousel — avvio automatico, niente pausa su hover, opzioni forzate
 (function () {
   var el = document.getElementById('myCarousel');
@@ -33,7 +33,6 @@
     // REVIEWS NAVIGATION
     function ReviewsNavResize(){
 
-   // PROVA   $(".navbar").scrollspy({ offset: -94 });
 
 if (window.bootstrap && bootstrap.ScrollSpy) {
   try {
@@ -62,45 +61,6 @@ if (window.bootstrap && bootstrap.ScrollSpy) {
     });
     
   })(window.jQuery);
-document.addEventListener("DOMContentLoaded", function () {
-  const faqAnswers = [
-    "L'Haloterapia Controllata è un trattamento naturale che prevede la respirazione di particelle ionizzate di sale micronizzato al momento, in un ambiente confinato e controllato.",
-    "Perché senza un sensore, che monitora e regola costantemente la concentrazione salina, erogando più sale micronizzato quando è necessario, l'efficacia del trattamento risulterebbe dipendente dalla capacità polmonare dei pazienti e dal loro numero nella stanza. Due adulti, ad esempio, respirano mediamente il doppio di uno solo. Per questo non è pensabile da parte nostra erogare una stessa quantità standardizzata di sale a più persone.",
-    "Perché le particelle, che si formano in seguito alla micronizzazione fatta al momento, si ionizzano, garantendo i benefici che il sale già frantumato non può offrire. Inoltre, riescono a rimanere separate tra loro senza l'uso di additivi iodati o di sale non polverizzato, raggiungendo così anche le basse vie respiratorie.",
-    "Sì. Utilizziamo un dispositivo medico certificato dal ministero della Salute Italiano, marcato CE, alimentato da un impianto elettrico ad uso medicale e siamo in possesso di tutte le autorizzazioni necessarie per espletare l’attività di Haloterapia Controllata.",
-    "La durata complessiva di un appuntamento per una singola seduta è di 40 minuti, con una permanenza minima nella stanza del sale pari a 30 minuti di effettiva erogazione.",
-    "Dipende dalla condizione da trattare: varia da un minimo di 12 sedute per le patologie più lievi, fino a cicli da 30 sedute per quelle più severe, preferibilmente a cadenza giornaliera.",
-    "Sì. I bambini non tollerano costrizioni al volto, trattamenti invasivi e ambienti claustrofobici. Grazie alla capiente stanza ricoperta di sale, i tanti giochi che mettiamo a disposizione, i mille colori delle luci e la musica personalizzata, i bambini potranno usufruire del trattamento divertendosi in un ambiente che apparirà loro magico.",
-    "Cloruro di sodio con grado di purezza farmaceutica, conforme alla Farmacopea Europea, acquistato da entri terzi; non abbiamo divisioni con le quali ci autocerfichiamo la purezza del sale e non adoperiamo sale alimentare iodato né altri additivi antiagglomeranti. Il sale grosso a terra (e sulle pareti), invece, ha una funzione quasi del tutto estetica e antisettica e viene regolarmente sostituito.",
-    "Perché i sali colorati sono impuri per il [2-5]%. Vengono spacciati come ricchi di svariati 'oligoelementi'; in realtà si tratta di metalli cancerogeni, se respirati. Facciamo mangiare spinaci ai nostri bambini, ma non ci sogneremmo mai di far inalare loro la polvere di ferro.",
-    "Perché i costi della pubblicità sono pagati dal paziente (ci aveva mai pensato?). L’Haloterapia Controllata NON è un metodo commerciale di franchising per massimizzare i profitti per massimizzare i profitti, ma un trattamento naturale che da oltre trent’anni è riconosciuto nel Mondo come un riferimento per la cura delle malattie respiratorie e cutanee.",
-    "Copriscarpe e cuffietta monouso che forniamo gratuitamente noi. I bambini, invece, un paio di calzini puliti sopra quelli che indossano, in modo da poter giocare nel sale sul pavimento liberamente, come in spiaggia. La stanza dispone di poltrone ergonomiche con poggiatesta. Consigliamo un abbigliamento comodo.",
-    "Le controindicazioni più comuni nei pazienti sani possono essere una leggera secchezza nasale-orofaringea e uno stimolo tussigeno con conseguente espettorazione come effetto benefico della mobilitazione del muco. Per condizioni cliniche particolari sarà in ogni caso somministrato un consenso informato prima del trattamento.",
-    "A seconda dell'esclusività e personalizzazione del trattamento, il prezzo a persona per una seduta singola di un ciclo parte da circa 16 euro, con una media di 24. Il genitore che accompagna il bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme.",
-    "No. Le sedute di haloterapia non sono attualmente detraibili come spese sanitarie, secondo la Circolare n. 3/E del 2 marzo 2016 dell'Agenzia delle Entrate, risposta 1.1. Un effettivo noleggio di dispositivo medico è un'operazione distinta e soggetta a specifiche condizioni. Leggi il nostro avviso a tutela dei contribuenti."
-  ];
-
-  window.showAnswer = function(index) {
-    const buttons = document.querySelectorAll('.faq-btn');
-    buttons.forEach((btn, i) => {
-      if (i === index) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    const defaultImg = document.getElementById('faq-default-img');
-    const answerText = document.getElementById('faq-answer-text');
-
-    if (defaultImg && answerText) {
-      defaultImg.classList.add('d-none');
-      answerText.textContent = faqAnswers[index];
-      answerText.classList.remove('d-none');
-    }
-  };
-});
-
 // === Hook per aprire il modal "Cookie Policy" ===
 document.addEventListener('DOMContentLoaded', function(){
   var policyEl = document.getElementById('cookiePolicyModal');
@@ -492,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ---- LA STORIA: accordion della timeline ----
 document.addEventListener('DOMContentLoaded', function () {
-  var toggles = document.querySelectorAll('.timeline-toggle');
+  var toggles = document.querySelectorAll('.cds-history-toggle');
   if (!toggles.length) return;
 
   function closeTimelineItem(button) {
@@ -501,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
     button.setAttribute('aria-expanded', 'false');
     if (panel) panel.hidden = true;
 
-    var content = button.closest('.timeline-content');
+    var content = button.closest('.cds-history-card');
     if (content) content.classList.remove('is-open');
   }
 
@@ -511,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function () {
     button.setAttribute('aria-expanded', 'true');
     if (panel) panel.hidden = false;
 
-    var content = button.closest('.timeline-content');
+    var content = button.closest('.cds-history-card');
     if (content) content.classList.add('is-open');
   }
 
@@ -529,3 +489,238 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// WhatsApp mobile
+(function(){
+  const wrap  = document.getElementById('wzp-wa');
+  const close = document.getElementById('wzp-wa-close');
+  if (!wrap || !close) return;
+
+  const mq = window.matchMedia('(max-width: 767.98px)');
+
+  // === Regola: mostra dopo 4 "scroll" reali (1 scroll = 1 swipe/burst) ===
+  const TARGET = 4;
+  const END_BURST_MS = 260;     // fine swipe: nessun evento scroll per 260ms
+  const MIN_BURST_PX = 140;     // ignora micro scroll involontari
+  const COOLDOWN_MS = 420;      // evita doppi conteggi da inerzia/elasticità iOS
+
+  let dismissed = false;        // non viene salvato: ogni riapertura riparte
+  let shown = false;
+
+  let count = 0;
+
+  let burstTimer = null;
+  let burstStartY = 0;
+  let lastY = 0;
+  let lastCountTs = 0;
+  let bursting = false;
+
+ function hide(){
+  // Evita warning: non impostare aria-hidden se il focus è ancora dentro il widget
+  if (wrap.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  wrap.classList.remove('is-visible');
+  wrap.setAttribute('aria-hidden','true');
+}
+
+  function detach(){
+    window.removeEventListener('scroll', onScroll);
+    if (burstTimer) { clearTimeout(burstTimer); burstTimer = null; }
+    bursting = false;
+  }
+
+  function show(){
+    if (shown || dismissed || !mq.matches) return;
+    shown = true;
+    wrap.classList.add('is-visible');
+    wrap.setAttribute('aria-hidden','false');
+    detach();
+  }
+
+  function endBurst(){
+    burstTimer = null;
+    if (!bursting) return;
+
+    bursting = false;
+
+    const delta = Math.abs(lastY - burstStartY);
+    const now = Date.now();
+
+    // 1) scarta micro-scroll
+    if (delta < MIN_BURST_PX) return;
+
+    // 2) scarta conteggi troppo ravvicinati (anti-doppio conteggio per inerzia)
+    if ((now - lastCountTs) < COOLDOWN_MS) return;
+
+    lastCountTs = now;
+    count += 1;
+
+    if (count >= TARGET) show();
+  }
+
+  function onScroll(){
+    if (!mq.matches || dismissed || shown) return;
+
+    const y = window.scrollY;
+    lastY = y;
+
+    if (!bursting) {
+      bursting = true;
+      burstStartY = y;
+    }
+
+    if (burstTimer) clearTimeout(burstTimer);
+    burstTimer = setTimeout(endBurst, END_BURST_MS);
+  }
+
+  function start(){
+    hide();
+    shown = false;
+    count = 0;
+
+    bursting = false;
+    burstStartY = window.scrollY;
+    lastY = window.scrollY;
+    lastCountTs = 0;
+
+    detach();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  close.addEventListener('click', function(){
+    dismissed = true;
+    hide();
+    detach();
+  });
+
+  function init(){
+    hide();
+
+    if (!mq.matches) { detach(); return; }
+    if (dismissed)  { detach(); return; }
+
+    start();
+  }
+
+  if (mq.addEventListener) mq.addEventListener('change', init);
+  else if (mq.addListener) mq.addListener(init);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+// Consenso, Clarity e FAQ
+(function(){
+    const KEY = 'cds_consent_v1';
+    const MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000; // ~6 mesi
+
+    const banner = document.getElementById('cookie-banner');
+    const openPrefsLink = document.getElementById('open-cookie-preferences');
+    const prefsModalEl = document.getElementById('cookiePrefsModal');
+    const prefsModal = prefsModalEl ? new bootstrap.Modal(prefsModalEl) : null;
+
+    function getConsent(){
+  try{
+    const obj = JSON.parse(localStorage.getItem(KEY)) || null;
+    if (!obj || !obj.ts) return null;                // se manca o è vecchio, trattalo come assente
+    const expired = (Date.now() - obj.ts) > MAX_AGE_MS;
+    return expired ? null : obj;                     // se scaduto → forza riapertura banner
+  }catch(e){
+    return null;}
+}
+
+    function setConsent(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); }
+
+    function loadClarity(){
+      if (window.clarity) return;
+      (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){ (c[a].q=c[a].q||[]).push(arguments) };
+        t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i;
+        y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+      })(window, document, 'clarity', 'script', "t1zg4nene4");
+    }
+    function applyConsent(consent){
+      if (!consent) { banner && (banner.style.display='block'); return; }
+      banner && (banner.style.display='none');
+      if (consent.analytics === true) loadClarity();
+    }
+
+    // Init
+    applyConsent(getConsent());
+
+    // Banner
+    document.getElementById('cookie-accept').addEventListener('click', function(){
+      const c={analytics:true, ts:Date.now()}; setConsent(c); applyConsent(c);
+    });
+    document.getElementById('cookie-decline').addEventListener('click', function(){
+      const c={analytics:false, ts:Date.now()}; setConsent(c); applyConsent(c);
+    });
+    document.getElementById('cookie-preferences').addEventListener('click', function(){
+      if (!prefsModal) return;
+      const c = getConsent();
+      document.getElementById('consent-analytics').checked = !!(c && c.analytics);
+      prefsModal.show();
+    });
+    if (openPrefsLink) openPrefsLink.addEventListener('click', function(e){
+      e.preventDefault(); document.getElementById('cookie-preferences').click();
+    });
+    document.getElementById('save-cookie-prefs').addEventListener('click', function(){
+      const c={analytics: document.getElementById('consent-analytics').checked, ts:Date.now()};
+      setConsent(c); applyConsent(c); prefsModal && prefsModal.hide();
+    });
+
+    // ===== FAQ inline su mobile (nessuno scroll/viewport) =====
+    document.addEventListener('DOMContentLoaded', function () {
+      var isMobile = window.matchMedia('(max-width: 767.98px)');
+
+      var faqAnswers = [
+        "L'Haloterapia Controllata è un trattamento naturale che prevede la respirazione di particelle ionizzate di sale micronizzato al momento, in un ambiente confinato e controllato.",
+        "Perché senza un sensore, che monitora e regola costantemente la concentrazione salina, erogando più sale micronizzato quando è necessario, l'efficacia del trattamento risulterebbe dipendente dalla capacità polmonare dei pazienti e dal loro numero nella stanza. Due adulti, ad esempio, respirano mediamente il doppio di uno solo. Per questo non è efficace erogare una stessa quantità standardizzata di sale a diverse persone.",
+        "Perché le particelle, che si formano in seguito alla micronizzazione fatta al momento, si ionizzano, garantendo i benefici che il sale già frantumato non può offrire. Inoltre, riescono a rimanere separate tra loro senza l'uso di additivi iodati o di sale non polverizzato, raggiungendo così anche le basse vie respiratorie.",
+        "Sì. Utilizziamo un dispositivo medico certificato dal ministero della Salute Italiano, marcato CE, alimentato da un impianto elettrico ad uso medicale e siamo in possesso di tutte le autorizzazioni necessarie per espletare l’attività di Haloterapia Controllata.",
+        "Almeno 12 sedute, minimo 2-3 volte a settimana. La durata complessiva di un appuntamento per una singola seduta è di 40 minuti, con una permanenza nella stanza del sale pari ad almeno 30 minuti di effettiva erogazione.",
+        "In letteratura scientifica L'Haloterapia Controllata è indicata come supporto in ambito respiratorio e dermatologico, in particolare per rinite/allergie respiratorie, rinosinusite/sinusite, asma, bronchite, BPCO, adenoidi e tonsille ingrossate, e per condizioni cutanee come dermatite atopica/eczema e psoriasi.",
+        "Sì. I bambini non tollerano costrizioni al volto, trattamenti invasivi e ambienti claustrofobici. Grazie alla capiente stanza ricoperta di sale, i tanti giochi che mettiamo a disposizione, i mille colori delle luci e la musica personalizzata, i bambini potranno usufruire del trattamento divertendosi in un ambiente che apparirà loro magico.",
+        "Cloruro di sodio con grado di purezza farmaceutica, conforme alla Farmacopea Europea, acquistato da entri terzi; non abbiamo divisioni con le quali ci autocerfichiamo la purezza del sale e non adoperiamo sale alimentare iodato né altri additivi antiagglomeranti. Il sale grosso a terra (e sulle pareti), invece, ha una funzione quasi del tutto estetica e antisettica e viene regolarmente sostituito.",
+        "Perché i sali colorati sono impuri (2-5%). Vengono spacciati come ricchi di svariati 'oligoelementi'; in realtà si tratta di metalli cancerogeni o tossici, se respirati. Facciamo mangiare spinaci ai nostri bambini, ma non ci sogneremmo mai di far inalare loro polvere di ferro.",
+        "Perché i costi della pubblicità sono pagati dal paziente (ci aveva mai pensato?). L’Haloterapia Controllata NON è un metodo commerciale di franchising per massimizzare i profitti, ma un trattamento naturale che da oltre trent’anni è riconosciuto nel Mondo come un riferimento per la cura delle malattie respiratorie e cutanee.",
+        "Copriscarpe e cuffietta monouso che forniamo gratuitamente noi. I bambini, invece, un paio di calzini puliti sopra quelli che indossano, in modo da poter giocare nel sale sul pavimento liberamente, come in spiaggia. La stanza dispone di poltrone ergonomiche con poggiatesta. Consigliamo un abbigliamento comodo.",
+        "Le controindicazioni più comuni nei pazienti sani possono essere una leggera secchezza nasale-orofaringea e uno stimolo tussigeno con conseguente espettorazione come effetto benefico della mobilitazione del muco. Per condizioni cliniche particolari sarà in ogni caso somministrato un consenso informato prima del trattamento.",
+        "In base al numero di sedute acquistate, il prezzo a persona per una seduta singola di un ciclo parte da circa 21 euro. Chi accompagna un bambino entra gratis. Inoltre mettiamo a disposizione importanti scontistiche (fino al 75%) per ulteriori figli o gruppi e famiglie numerose che scelgono di effettuare il ciclo di sedute assieme, oppure per i pazienti over 65.",
+        "No. Le sedute di haloterapia non sono attualmente detraibili come spese sanitarie, secondo la Circolare n. 3/E del 2 marzo 2016 dell'Agenzia delle Entrate, risposta 1.1. Un effettivo noleggio di dispositivo medico è un'operazione distinta e soggetta a specifiche condizioni. Leggi il nostro avviso a tutela dei contribuenti."
+      ];
+
+      window.showAnswer = function(index){
+        var buttons = document.querySelectorAll('.faq-btn');
+        buttons.forEach(function(btn, i){
+          if (i === index) { btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); }
+          else { btn.classList.remove('active'); btn.setAttribute('aria-pressed','false'); }
+        });
+
+        // Desktop: aggiorna box centrale
+        if (!isMobile.matches) {
+          var defaultImg = document.getElementById('faq-default-img');
+          var answerText = document.getElementById('faq-answer-text');
+          if (defaultImg) defaultImg.classList.add('d-none');
+          if (answerText) { answerText.textContent = faqAnswers[index]; answerText.classList.remove('d-none'); }
+          return;
+        }
+
+        // Mobile: risposta subito sotto il pulsante cliccato
+        var clicked = buttons[index]; if (!clicked) return;
+        var next = clicked.nextElementSibling; var container = null;
+        if (next && next.classList && next.classList.contains('faq-inline-answer')) {
+          container = next;
+        } else {
+          container = document.createElement('div');
+          container.className = 'faq-inline-answer';
+          container.innerHTML = '<p></p>';
+          clicked.parentNode.insertBefore(container, clicked.nextSibling);
+        }
+        container.querySelector('p').textContent = faqAnswers[index];
+
+        // Chiudi eventuali altri pannelli aperti
+        document.querySelectorAll('.faq-inline-answer').forEach(function(el){ if (el !== container) el.remove(); });
+      };
+    });
+  })();
